@@ -284,11 +284,16 @@ export default function WatchPointPage() {
                 data-node-id="12:54"
               >
                 A padel scoring app that lets players focus on the game, not the
-                score. Tap your side of the court on your Apple Watch when you
-                win a point and WatchPoint handles the rest: games, sets, deuce,
-                tiebreaks and changing ends. A companion iPhone app keeps your
-                match history and stats, and Play with friends keeps all four
-                players&apos; watches on the same score.
+                score. The original idea is that the cameras already installed
+                around many padel courts watch the match, work out who won each
+                point and update the score on every player&apos;s Apple Watch
+                automatically, so nobody has to keep score at all. I couldn&apos;t
+                build the camera tracking yet, so I designed WatchPoint mostly
+                around manual scoring: tap your side of the court on your watch
+                when you win a point and it handles the rest, from games and
+                sets to deuce, tiebreaks and changing ends. A companion iPhone
+                app keeps your match history and stats, and Play with friends
+                keeps all four players&apos; watches on the same score.
               </p>
               <div
                 className="content-start flex flex-wrap gap-[12px] items-start relative shrink-0 w-full"
@@ -566,7 +571,7 @@ export default function WatchPointPage() {
               to the watch.
             </p>
           </div>
-          <div className="grid grid-cols-4 gap-[24px] w-full">
+          <div className="grid grid-cols-4 gap-[16px] w-full">
             {[
               [
                 "I played a match and watched how we kept score.",
@@ -603,16 +608,16 @@ export default function WatchPointPage() {
             ].map(([t, b], i) => (
               <div
                 key={i}
-                className="rounded-[24px] bg-[#192c4f] px-[32px] py-[36px] flex flex-col gap-[16px] transition-transform duration-300 hover:-translate-y-[6px]"
+                className="rounded-[20px] bg-[#192c4f] px-[24px] py-[26px] flex flex-col gap-[10px] transition-transform duration-300 hover:-translate-y-[6px]"
               >
-                <p className="font-['Unbounded:Bold'] font-bold text-[64px] leading-none text-[#e6ff55]">
+                <p className="font-['Unbounded:Bold'] font-bold text-[40px] leading-none text-[#e6ff55]">
                   0{i + 1}
                 </p>
-                <span className="block w-[48px] h-[4px] rounded-[2px] bg-[#e6ff55]" />
-                <p className="font-['Plus_Jakarta_Sans:Bold'] font-bold text-[20px] leading-[1.3] text-[#ffffff]">
+                <span className="block w-[36px] h-[3px] rounded-[2px] bg-[#e6ff55]" />
+                <p className="font-['Plus_Jakarta_Sans:Bold'] font-bold text-[17px] leading-[1.3] text-[#ffffff]">
                   {t}
                 </p>
-                <p className="font-['Stack_Sans_Text:Regular'] text-[16px] leading-[1.55] text-[#ffffff] opacity-85">
+                <p className="font-['Stack_Sans_Text:Regular'] text-[14px] leading-[1.5] text-[#ffffff] opacity-85">
                   {b}
                 </p>
               </div>
@@ -779,7 +784,7 @@ export default function WatchPointPage() {
           </div>
           <div className="wp-mockup w-full rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(25,44,79,0.35)]">
             <img
-              src="/wp-iphone-mockup.jpg?v=2"
+              src="/wp-iphone-app-v2.jpg"
               width={1920}
               height={1080}
               decoding="async"
@@ -927,9 +932,7 @@ export default function WatchPointPage() {
             ))}
           </div>
           <p className="max-w-[900px] font-['Stack_Sans_Text:Regular'] text-[16px] leading-[1.55] text-[#192c4f] opacity-80">
-            The first build is uploaded to Apple for TestFlight, under the name
-            WatchPoint Padel because WatchPoint was already taken by a tennis
-            app. Writing the App Store listing and the{" "}
+            The first build is uploaded to Apple for TestFlight. Writing the App Store listing and the{" "}
             <a
               href="/watchpoint/privacy/"
               target="_blank"
