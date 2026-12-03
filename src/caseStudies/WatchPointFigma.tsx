@@ -886,7 +886,7 @@ export default function WatchPointPage() {
                 Making it real
               </p>
               <p className="font-['Unbounded:Bold'] font-bold text-[56px] leading-[1.1] text-[#192c4f]">
-                From prototype to a real watch app
+                From Figma to a real app
               </p>
             </div>
             <p className="w-[560px] font-['Stack_Sans_Text:Regular'] text-[18px] leading-[1.5] text-[#192c4f]">
