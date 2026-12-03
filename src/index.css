@@ -2028,3 +2028,18 @@ aside[aria-label$="freelance project"] .case-study-button {
   .figma-prototype .wp-swatches > div { min-height: 180px; padding: 18px; }
   .figma-prototype .wp-type { grid-template-columns: 1fr; }
 }
+
+/* ---------- WatchPoint: Play with friends + Making it real ---------- */
+@media (max-width: 1599px) {
+  .figma-prototype .wp-friends { flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 24px; }
+  .figma-prototype .wp-friends p[class*='text-[40px]'] { font-size: clamp(26px, 5.5vw, 40px); }
+  .figma-prototype .wp-friends p[class*='w-[520px]'] { width: auto; max-width: 640px; font-size: 17px; }
+  .figma-prototype .wp-real { padding: 72px var(--pad) !important; gap: 36px !important; }
+  .figma-prototype .wp-real__head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .figma-prototype .wp-real p[class*='text-[56px]'] { font-size: clamp(30px, 6.5vw, 56px); }
+  .figma-prototype .wp-real__head p[class*='w-[560px]'] { width: auto; max-width: 640px; font-size: 17px; }
+}
+@media (max-width: 900px) {
+  .figma-prototype .wp-real__grid { grid-template-columns: 1fr; gap: 16px; }
+  .figma-prototype .wp-real__grid > div { padding: 28px 24px; }
+}

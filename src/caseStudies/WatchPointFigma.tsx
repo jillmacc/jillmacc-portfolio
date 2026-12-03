@@ -1,8 +1,8 @@
 import { useState } from "react"
 const assetPathPrefix = "/assets/watchpoint"
 const imgWatchPointPrimaryLogo1 = `${assetPathPrefix}/9da5d.png`
-const imgMatch1 = `${assetPathPrefix}/4cb2a.png`
-const imgPoint1 = `${assetPathPrefix}/a0e6d.png`
+const imgMatch1 = "/wp-hero-live.png"
+const imgPoint1 = "/wp-hero-point.png"
 const imgLanding3 = `${assetPathPrefix}/e44f9.png`
 const imgScore1 = `${assetPathPrefix}/aae95.png`
 const imgEllipse8 = `${assetPathPrefix}/54eea.svg`
@@ -211,6 +211,12 @@ export default function WatchPointPage() {
                 <span className="rounded-[10px] border border-[#60748e] bg-[#192c4f] px-[16px] py-[11px] font-['Plus_Jakarta_Sans:SemiBold'] font-semibold text-[15px] text-[#ffffff]">
                   Player interviews
                 </span>
+                <span className="rounded-[10px] border border-[#60748e] bg-[#192c4f] px-[16px] py-[11px] font-['Plus_Jakarta_Sans:SemiBold'] font-semibold text-[15px] text-[#ffffff]">
+                  Figma variables
+                </span>
+                <span className="rounded-[10px] border border-[#60748e] bg-[#192c4f] px-[16px] py-[11px] font-['Plus_Jakarta_Sans:SemiBold'] font-semibold text-[15px] text-[#ffffff]">
+                  Xcode
+                </span>
               </div>
             </div>
           </div>
@@ -281,7 +287,8 @@ export default function WatchPointPage() {
                 score. Tap your side of the court on your Apple Watch when you
                 win a point and WatchPoint handles the rest: games, sets, deuce,
                 tiebreaks and changing ends. A companion iPhone app keeps your
-                match history and stats.
+                match history and stats, and Play with friends keeps all four
+                players&apos; watches on the same score.
               </p>
               <div
                 className="content-start flex flex-wrap gap-[12px] items-start relative shrink-0 w-full"
@@ -332,6 +339,11 @@ export default function WatchPointPage() {
                 <div className="bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.15)] border-solid content-stretch flex items-start px-[14px] py-[8px] relative rounded-[999px] shrink-0">
                   <p className="[word-break:break-word] font-['Plus_Jakarta_Sans:Bold'] font-bold leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap">
                     Working prototype
+                  </p>
+                </div>
+                <div className="bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.15)] border-solid content-stretch flex items-start px-[14px] py-[8px] relative rounded-[999px] shrink-0">
+                  <p className="[word-break:break-word] font-['Plus_Jakarta_Sans:Bold'] font-bold leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap">
+                    Play with friends
                   </p>
                 </div>
               </div>
@@ -501,7 +513,7 @@ export default function WatchPointPage() {
                   className="font-['Plus_Jakarta_Sans:SemiBold'] font-semibold min-w-full relative shrink-0 text-[#2b2a3d] text-[16px] w-[min-content]"
                   data-node-id="12:88"
                 >
-                  Code it as a real Apple Watch app, then add court cameras.
+                  Test it with five padel players, then add court cameras.
                 </p>
               </div>
             </div>
@@ -572,6 +584,22 @@ export default function WatchPointPage() {
                 "I explored four ways to track the score.",
                 "Tapping the screen, using the side buttons, filming with phones, and using the cameras already installed on many padel courts. The court cameras needed nothing from the players, so that was my first concept. I couldn't build camera tracking yet, so I made the court halves on the watch into the buttons and let the app handle the rules.",
               ],
+              [
+                "I made the scoring actually work in Figma.",
+                "Every tap runs through the real padel rules using Figma variables and conditionals: 15, 30, 40, golden point or advantage, a tiebreak at 6-6 and best of 3 sets. Then I played match after match on it and fixed everything that broke.",
+              ],
+              [
+                "I wrote down the visual rules.",
+                "A style guide, a storyboard of one Friday night match and lo-fi wireframes. Writing them showed me rules I had been following by instinct, like lime only going on the one thing you should look at or press next.",
+              ],
+              [
+                "I built it as a real watch app.",
+                "Testing the coded version showed problems Figma never could. The End button threw a whole match away, so I added an End this match? check and a Match ended screen that keeps the score.",
+              ],
+              [
+                "I added match formats and Play with friends.",
+                "Matches can be best of 3, a super tiebreak or a friendly with no limit, and a match that ends early asks who won. With Play with friends, one person shares a 4-digit code and every watch shows the same score.",
+              ],
             ].map(([t, b], i) => (
               <div
                 key={i}
@@ -619,26 +647,33 @@ export default function WatchPointPage() {
             data-node-id="12:97"
           >
             From setting up a match to the final score, these are the watch
-            screens in my working prototype, including the workout and the Smart
-            Stack score on the watch face.
+            screens in my working prototype, including the workout, the Smart
+            Stack score on the watch face, match formats and ending a match
+            early.
           </p>
         </div>
         <div className="mock-stack flex flex-col gap-[32px] w-full">
           <img
-            src="/wp-watch-1.jpg"
-            alt="Four Apple Watches showing Match setup with golden point and first serve, the Live match court halves at 15-30, the neon Point! flash, and the Score page with set scores for Us and Them."
+            src="/wp-watch-v2-1.jpg"
+            alt="Four Apple Watches showing Match setup with golden point, first serve and format, the Live match court halves at 15-30 with the undo button, the lime Point! flash, and the Score page with set scores for Us and Them."
             className="block w-full h-auto rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
             loading="lazy"
           />
           <img
-            src="/wp-watch-2.jpg"
-            alt="Four Apple Watches showing the Change ends reminder, Set won at 6-4, Match over with a trophy and set-by-set grid, and the Fix score screen for undoing a wrong tap."
+            src="/wp-watch-v2-2.jpg"
+            alt="Four Apple Watches showing the Your game! screen at 3-2, Set won at 6-4, Match over with a trophy and set-by-set grid, and the Fix score screen for undoing a wrong tap."
             className="block w-full h-auto rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
             loading="lazy"
           />
           <img
-            src="/wp-watch-3.jpg"
+            src="/wp-watch-v2-3.jpg"
             alt="Four Apple Watches showing the 3, 2, 1 workout countdown, the live Padel workout with time, heart rate and calories, the Smart Stack score on the watch face, and Settings toggles."
+            className="block w-full h-auto rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
+            loading="lazy"
+          />
+          <img
+            src="/wp-watch-v2-4.jpg"
+            alt="Four Apple Watches showing the match format choice of best of 3, super tiebreak or friendly, the End this match? check, the Who won? screen for a match ended early, and the ended early result."
             className="block w-full h-auto rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
             loading="lazy"
           />
@@ -697,7 +732,9 @@ export default function WatchPointPage() {
               </p>
               <p className="font-['Stack_Sans_Text:Regular'] text-[17px] leading-[1.55] text-white/80">
                 A clean, simple sans serif with clear, wide numbers, so the score
-                can be read in a split second, even mid-rally.
+                can be read in a split second, even mid-rally. The score started
+                at 36pt, but on a real watch screen it looked small, so it is now
+                46pt.
               </p>
             </div>
             <div className="rounded-[24px] bg-white/[0.06] border border-white/15 p-[36px] flex flex-col gap-[12px]">
@@ -711,7 +748,9 @@ export default function WatchPointPage() {
                 Players only glance at the watch between points, so every screen
                 is kept as simple as possible: the score is the biggest thing on
                 screen, each team gets its own half of the court, and extra
-                detail like games and sets stays hidden until you want it.
+                detail like games and sets stays hidden until you want it. Every
+                text colour pairing passes WCAG AA, and lime, the colour for the
+                most important things, has the strongest contrast of all.
               </p>
             </div>
           </div>
@@ -745,6 +784,51 @@ export default function WatchPointPage() {
               height={1080}
               decoding="async"
               alt="Three iPhones showing the WatchPoint app: the home screen with the last match card, your stats with win rate and recent matches, and a match detail page with a set-by-set score and a chart of how the game went."
+              className="block w-full h-auto"
+            />
+          </div>
+          <div className="wp-friends flex items-end justify-between w-full gap-[80px] mt-[48px]">
+            <div className="flex flex-col gap-[12px]">
+              <p className="font-['Plus_Jakarta_Sans:Bold'] font-bold text-[14px] tracking-[1.4px] uppercase text-[#192c4f]">
+                Play with friends
+              </p>
+              <p className="font-['Unbounded:Bold'] font-bold text-[40px] leading-[1.1] text-[#192c4f]">
+                One score for all four players
+              </p>
+            </div>
+            <p className="w-[520px] font-['Stack_Sans_Text:Regular'] text-[18px] leading-[1.5] text-[#192c4f]">
+              Padel is almost always doubles, so I designed a way for everyone
+              to share one score. One person hosts and gets a 4-digit code,
+              friends type it in to join, and the host can swap partners. A tap
+              on any watch counts for everyone, and if two people tap the same
+              point at once the second tap is ignored, so nobody has to be in
+              charge of the score.
+            </p>
+          </div>
+          <div className="wp-mockup w-full rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(25,44,79,0.35)]">
+            <img
+              src="/wp-iphone-friends.jpg"
+              width={1920}
+              height={1080}
+              loading="lazy"
+              decoding="async"
+              alt="Three iPhones showing WatchPoint's Play with friends: asking for your first name, the host screen with match code 4821 and two teams, and the screen a friend sees after joining."
+              className="block w-full h-auto"
+            />
+          </div>
+          <p className="max-w-[760px] font-['Stack_Sans_Text:Regular'] text-[18px] leading-[1.5] text-[#192c4f] mt-[16px]">
+            The first time you open the app, three short welcome screens explain
+            the big ideas: scoring from your wrist, playing with friends and
+            seeing how you played.
+          </p>
+          <div className="wp-mockup w-full rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(25,44,79,0.35)]">
+            <img
+              src="/wp-iphone-welcome.jpg"
+              width={1920}
+              height={1080}
+              loading="lazy"
+              decoding="async"
+              alt="Three iPhones showing the WatchPoint welcome screens: Score from your wrist, Play with your friends, and See how you played."
               className="block w-full h-auto"
             />
           </div>
@@ -789,6 +873,74 @@ export default function WatchPointPage() {
             </div>
           </div>
           <WpProtoSwitch />
+        </section>
+      </div>
+      <div className="contents">
+        <section
+          className="wp-real relative w-full bg-[#e6ff55] px-[96px] py-[110px] flex flex-col gap-[48px]"
+          data-name="Making it real"
+        >
+          <div className="wp-real__head flex items-end justify-between w-full gap-[80px]">
+            <div className="flex flex-col gap-[12px]">
+              <p className="font-['Plus_Jakarta_Sans:Bold'] font-bold text-[14px] tracking-[1.4px] uppercase text-[#192c4f]">
+                Making it real
+              </p>
+              <p className="font-['Unbounded:Bold'] font-bold text-[56px] leading-[1.1] text-[#192c4f]">
+                From prototype to a real watch app
+              </p>
+            </div>
+            <p className="w-[560px] font-['Stack_Sans_Text:Regular'] text-[18px] leading-[1.5] text-[#192c4f]">
+              I wanted to know if WatchPoint would actually hold up on a wrist,
+              so I built it as a real app for Apple Watch and iPhone, using
+              Claude as a coding partner. The building was fast, but the design
+              decisions were still mine: testing everything, noticing what felt
+              wrong and deciding what to change.
+            </p>
+          </div>
+          <div className="wp-real__grid grid grid-cols-3 gap-[24px] w-full">
+            {[
+              [
+                "Stopping a lost match",
+                "In Figma the End button on the workout page looked fine. In the real app it threw the whole match away. Following Nielsen's error prevention heuristic, End now asks first, and a match that ends early keeps its score and asks who won.",
+              ],
+              [
+                "Sized for a real screen",
+                "On the watch the scores looked small, so I made them bigger, and the clock in the corner covered my settings button, so I moved it to the other side. Neither problem was obvious in Figma.",
+              ],
+              [
+                "Two taps at once",
+                "With four watches on one match, two players could tap the same point together and it would count twice. I decided the app should ignore a second tap for the same point within a couple of seconds, so scoring never interrupts the game.",
+              ],
+            ].map(([h, b], i) => (
+              <div
+                key={i}
+                className="rounded-[24px] bg-[#192c4f] px-[32px] py-[36px] flex flex-col gap-[14px]"
+              >
+                <span className="block w-[48px] h-[4px] rounded-[2px] bg-[#e6ff55]" />
+                <p className="font-['Plus_Jakarta_Sans:Bold'] font-bold text-[20px] leading-[1.3] text-[#ffffff]">
+                  {h}
+                </p>
+                <p className="font-['Stack_Sans_Text:Regular'] text-[16px] leading-[1.55] text-[#ffffff] opacity-85">
+                  {b}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="max-w-[900px] font-['Stack_Sans_Text:Regular'] text-[16px] leading-[1.55] text-[#192c4f] opacity-80">
+            The first build is uploaded to Apple for TestFlight, under the name
+            WatchPoint Padel because WatchPoint was already taken by a tennis
+            app. Writing the App Store listing and the{" "}
+            <a
+              href="/watchpoint/privacy/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline font-semibold"
+            >
+              privacy policy
+            </a>{" "}
+            made me realise keeping everything on the watch and phone was a good
+            design decision, because it keeps the app simple and trustworthy.
+          </p>
         </section>
       </div>
       <div
@@ -840,6 +992,10 @@ export default function WatchPointPage() {
               [
                 "Play your own prototype, a lot.",
                 "Once the scoring worked I played match after match on it and found problems the static screens never showed: toggles that missed taps, page dots that slid away and a Point! animation that never appeared. Fixing them taught me how prototypes really behave, and the player I interviewed was right that accuracy matters most, so I added a Fix score screen for wrong taps.",
+              ],
+              [
+                "A prototype can look finished and still hide problems.",
+                "My Figma prototype felt complete, but building the real app showed things no clickable prototype could, like the End button losing a match or the clock covering a button. Next time I would get something real onto a wrist much earlier.",
               ],
             ].map(([t, b], i) => (
               <div
@@ -978,11 +1134,12 @@ export default function WatchPointPage() {
           </div>
         </div>
         <p className="[word-break:break-word] font-['Stack_Sans_Text:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#2b2a3d] text-[20px] text-center w-[1216px]">
-          Next I would test WatchPoint with players during a real match, add the
-          new Star Point rule and haptic taps for each point, and code it as a
-          SwiftUI watch app. The camera idea is still the long-term goal, and
-          because the scoring rules are already built, cameras could plug
-          straight into them later.
+          Next I&apos;m testing WatchPoint with five padel players, at least two
+          from outside my own group, then fixing the biggest problems and
+          testing again. After that I&apos;d add the new Star Point rule and
+          haptic taps for each point. The camera idea is still the long-term
+          goal, and because the scoring rules are already built, cameras could
+          plug straight into them later.
         </p>
         <p className="hidden" data-node-id="12:127">
           The strongest part of the concept is its clarity. The score is always

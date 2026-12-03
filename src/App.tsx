@@ -1449,6 +1449,7 @@ const CASE_SECTIONS: Record<string, [string, string][]> = {
     ["Screens", "[data-node-id='12:93']"],
     ["iPhone app", "[data-name='Phone app']"],
     ["Prototype", "[data-name='Prototype']"],
+    ["Making it real", "[data-name='Making it real']"],
     ["Reflections", "[data-node-id='12:103']"],
   ],
   bookbrew: [
