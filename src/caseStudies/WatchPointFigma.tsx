@@ -231,12 +231,12 @@ export default function WatchPointPage() {
         </div>
       </div>
       <div
-        className="bg-[#192c4f] content-stretch flex flex-col h-[1184px] items-center justify-center relative shrink-0 w-full"
+        className="bg-[#192c4f] content-stretch flex flex-col min-h-[1184px] pb-[40px] items-center justify-center relative shrink-0 w-full"
         data-node-id="12:45"
         data-name="Mockup showcase"
       >
         <div
-          className="bg-[#192c4f] content-stretch flex flex-col h-[716px] items-start px-[96px] py-[60px] relative shrink-0 w-full"
+          className="bg-[#192c4f] content-stretch flex flex-col min-h-[716px] items-start px-[96px] pt-[60px] pb-[100px] relative shrink-0 w-full"
           data-node-id="12:46"
           data-name="Hero"
         >
