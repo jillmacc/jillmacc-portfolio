@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is AI making everything look the same? · UX Trend Report · Jill MacCorkell</title>
+<meta name="description" content="A UX trend report by Jill MacCorkell: websites are becoming more alike, and AI is becoming a design partner. Designed as a lab notebook.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e8; --grid:rgba(60,80,110,.07); --ink:#1d2a44; --body:#3a4256;
+  --muted:#7c8294; --red:#d2453a; --card:#fffdf7; --tape:rgba(232,214,150,.75);
+  --sticky:#f6edb4; --line:#e4ddcc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);font:400 17px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.mono{font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.label{color:var(--red);margin:0 0 12px}
+.hand{font-family:Caveat,cursive;color:var(--red);font-weight:500;font-size:24px;line-height:1.15}
+h1,h2,h3{font-family:"Schibsted Grotesk",sans-serif;color:var(--ink);margin:0;letter-spacing:-.02em}
+h1{font-weight:900;font-size:clamp(44px,7.4vw,92px);line-height:.98}
+h2{font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1.02}
+h3{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:16px}
+p{margin:0 0 18px}
+
+/* top bar */
+.topbar{display:flex;justify-content:space-between;gap:16px;padding:28px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+.topbar a{color:inherit;text-decoration:none}
+.topbar a:hover{color:var(--ink)}
+
+/* layout with margin notes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start}
+.notes{display:flex;flex-direction:column;gap:40px;padding-top:8px}
+.notes .hand{transform:rotate(-2deg)}
+section{padding:72px 0}
+
+/* hero */
+.hero{padding:88px 0 40px}
+.hero .lede{font-size:21px;max-width:640px;margin-top:28px}
+.method{margin-top:40px;max-width:680px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);padding:20px 24px;font-size:15px}
+.method strong{color:var(--ink)}
+
+/* cards, tape, polaroids */
+.card{position:relative;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.03),0 18px 40px -24px rgba(29,42,68,.35);padding:36px 40px}
+.tape::before{content:"";position:absolute;top:-14px;left:28px;width:96px;height:28px;background:var(--tape);transform:rotate(-4deg)}
+.tape-r::after{content:"";position:absolute;top:-14px;right:28px;width:96px;height:28px;background:var(--tape);transform:rotate(5deg)}
+.hypothesis{max-width:620px;margin:56px 0 0 40px;transform:rotate(-.6deg)}
+.hypothesis h3{font-size:28px}
+.stamp{position:absolute;top:22px;right:22px;border:3px solid var(--red);color:var(--red);padding:4px 12px;font:800 16px "Schibsted Grotesk";letter-spacing:.12em;text-transform:uppercase;transform:rotate(8deg);border-radius:4px;opacity:.9}
+
+figure{margin:40px 0}
+figcaption{font:400 12.5px/1.55 "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px;max-width:780px}
+.polaroid{background:#fff;padding:14px 14px 18px;box-shadow:0 18px 40px -22px rgba(29,42,68,.45);position:relative}
+.polaroid img{width:100%;background:#eee}
+.fig1{transform:rotate(-.7deg)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.trio .polaroid:nth-child(1){transform:rotate(-1.8deg)}
+.trio .polaroid:nth-child(2){transform:rotate(1.2deg);margin-top:18px}
+.trio .polaroid:nth-child(3){transform:rotate(-.6deg)}
+.trio .shot{aspect-ratio:3/4;overflow:hidden}
+.trio .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.trio .name{font-family:Caveat,cursive;font-size:26px;color:var(--ink);margin-top:10px;font-weight:700}
+.placeholder{border:2px dashed #c9c1ad;background:repeating-linear-gradient(45deg,#f3eee2,#f3eee2 10px,#efe9db 10px,#efe9db 20px);display:grid;place-items:center;text-align:center;color:var(--muted);padding:60px 20px;min-height:280px}
+.video{background:#141414;color:#ddd;aspect-ratio:16/9;display:grid;place-items:center;text-align:center}
+.video .dot{width:56px;height:56px;border-radius:50%;background:#f0a63a;margin:0 auto 16px}
+
+/* specimens */
+.specimen{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;margin:64px 0}
+.specimen .tag{color:var(--muted)}
+.spec-a{max-width:440px;border-radius:20px;padding:30px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#c084fc 60%,#e9a8ff);box-shadow:0 24px 50px -20px rgba(139,92,246,.6);font-family:Inter,system-ui,sans-serif}
+.spec-a .pill{display:inline-block;background:rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:12px;margin-bottom:14px}
+.spec-a h4{margin:0 0 10px;font-size:26px;line-height:1.15;font-weight:700}
+.spec-a p{font-size:14px;opacity:.9;margin-bottom:18px;line-height:1.5}
+.spec-a button{border:0;background:#fff;color:#7c3aed;border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px}
+.spec-b{max-width:460px;border-radius:18px;padding:26px;background:linear-gradient(160deg,#0f1b33,#123a4a);color:#e8f6f6;font-family:system-ui,sans-serif}
+.spec-b h4{margin:0 0 16px;font-size:20px}
+.spec-b .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.spec-b .grid div{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);border-radius:12px;padding:12px;font-size:13px}
+.spec-b b{display:block;margin:6px 0 2px}
+.spec-b small{opacity:.65}
+.spec-c{max-width:460px;border-radius:16px;padding:20px;background:#f1f2f4;border:1px solid #e1e3e7;font:14px/1.5 system-ui,sans-serif;color:#2d2f33}
+.spec-c .who{font-size:12px;color:#7a7f87;margin-bottom:8px}
+.spec-c .bubble{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* results table */
+.results{margin:72px 0}
+.results table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:20px}
+.results th{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)}
+.results th:not(:first-child),.results td:not(:first-child){text-align:center}
+.results td{padding:11px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.results .tick{color:var(--red);font-weight:700;font-size:18px}
+.results .hw{font-family:Caveat,cursive;color:var(--red);font-size:20px;line-height:1.1}
+.results tr.muted td{color:var(--muted)}
+.results .score{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:22px}
+.results .score .hand{font-size:34px;font-weight:700}
+.results .prompt{color:var(--muted);font-size:14px}
+.table-scroll{overflow-x:auto}
+
+/* conclusion sticky */
+.sticky{background:var(--sticky);padding:32px 36px;position:relative;box-shadow:0 18px 40px -26px rgba(29,42,68,.5);transform:rotate(-.4deg);max-width:820px}
+.sticky .label{color:var(--muted)}
+.sticky p{margin:0;color:#3b3726}
+
+.divider{border:0;border-top:1px dashed #cfc6b2;margin:0}
+
+/* references */
+.refs{columns:2;column-gap:48px;font-size:13.5px;line-height:1.6}
+.refs p{break-inside:avoid;margin-bottom:14px;word-break:break-word}
+.refs a{color:var(--body)}
+footer{padding:40px 0 96px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer .hand{font-size:38px;font-weight:700}
+
+@media (max-width:900px){
+  .row{grid-template-columns:1fr;gap:12px}
+  .notes{flex-direction:row;flex-wrap:wrap;gap:12px 28px;padding:0;margin-top:-4px}
+  .specimen{grid-template-columns:1fr;gap:14px}
+  .hypothesis{margin-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .card{padding:28px 22px}
+  .trio{grid-template-columns:1fr;gap:36px}
+  .trio .polaroid{margin-top:0!important}
+  .refs{columns:1}
+  .topbar{flex-direction:column;gap:4px}
+  .stamp{position:static;display:inline-block;margin-bottom:14px}
+}
+@media print{
+  body{background:#fff}
+  .card,.polaroid,.sticky{box-shadow:none}
+  section{padding:36px 0;break-inside:auto}
+  figure,.results,.sticky,.specimen{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar mono">
+  <span>Lab notebook · IxD 302 · Coursework 1b</span>
+  <span><a href="/">Jill MacCorkell</a> · December 2026</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="row">
+    <div>
+      <p class="mono label">Experiment 01 · UX trend report</p>
+      <h1>Is AI making everything look the same?</h1>
+      <p class="lede">Two UX trends, tested on my own work: websites are becoming more alike, and AI is becoming a design partner.</p>
+    </div>
+    <div class="notes"><p class="hand">spoiler: kind of… but it depends who is in charge</p></div>
+  </div>
+
+  <div class="method">
+    <p class="mono label" style="margin-bottom:8px">Method · how this site was made</p>
+    <p style="margin:0">The trends, the research, the writing and the lab notebook idea are mine. Because trend two is about AI as a design partner, I used AI to help design and build this page and kept a record of it. It gave me three concepts from my brief, and I chose the direction, cut what didn't work, changed the colours and fonts, and checked every result in the table myself. <strong>I'm the designer here. AI was the tool.</strong></p>
+  </div>
+
+  <div class="card tape hypothesis">
+    <span class="stamp">Rejected</span>
+    <p class="mono label" style="color:var(--muted)">Hypothesis · where I started</p>
+    <h3>Design has become too white and safe. Colour is coming back.</h3>
+    <p style="margin:0">My first idea was that design had become white, beige and safe, and colour was coming back. Most of the articles saying so were agency blogs with no data, often selling design services. But the feeling that everything looks the same had real evidence behind it, so I kept that part and changed the angle.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TREND 1 -->
+<section id="trend-one">
+  <p class="mono label">Result 01 · Trend one</p>
+  <h2 style="margin-bottom:36px">Everything looks the same</h2>
+
+  <div class="row">
+    <div>
+      <p>When I started this report I wanted to argue that design had become too white and safe and needed more colour. Once I looked into it properly, the real issue wasn't colour. It was that websites and apps are all starting to look the same. Goree et al. (2021) measured this using nearly 200,000 images from around 10,000 websites. They found that visual differences between sites peaked around 2008 to 2010 and then fell, with layout differences dropping by over 30%. Shared code libraries like Bootstrap were a big part of this. Now AI design tools are speeding it up, acting as what Porter (2026) calls an "averaging engine".</p>
+    </div>
+    <div class="notes">
+      <p class="hand">layout differences down 30%+ since 2010!</p>
+      <p class="hand">AI = an "averaging engine"</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="polaroid tape fig1"><img src="img/fig1-goree.png" alt="Line graph of normalised average visual distance between websites from 2003 to 2018 for colour, layout and CNN measures. All three peak around 2008 to 2010 and then fall, with layout dropping the most." loading="lazy"></div>
+    <figcaption>Figure 1: Average visual difference between Russell 1000 company websites, 2003 to 2018. Lower values mean sites look more alike. Source: Goree et al. (2021), image from Goree (2020).</figcaption>
+  </figure>
+
+  <div class="specimen" aria-label="Specimen A">
+    <div><p class="mono tag">Specimen A</p><p class="hand">what AI gives you when you don't direct it →</p></div>
+    <div class="spec-a" aria-hidden="true">
+      <span class="pill">✨ AI-powered</span>
+      <h4>Unlock the power of seamless design</h4>
+      <p>Build beautiful, modern experiences faster than ever with intelligent tools that just work.</p>
+      <button tabindex="-1">Get started →</button>
+    </div>
+  </div>
+
+  <h3>Implications for me as a designer</h3>
+  <div class="row">
+    <div>
+      <p>For me, the biggest implication is that a clean, well-built interface isn't enough to stand out anymore. Moran et al. (2026) argue that UI is no longer a differentiator, because design systems and AI tools make decent-looking interfaces easy to produce. A portfolio full of polished but generic screens won't show how I think.</p>
+      <p>AI is making this worse, and even the companies building it admit it. Anthropic (2025) say that without guidance their model falls back on the most common patterns in its training data. When I gave ChatGPT, Gemini and Figma Make the same coffee shop prompt, all three returned warm cream and brown pages with serif headlines and latte art photos (Figure 2). Shin et al. (2026) argue that vibe coding could turn these defaults straight into finished websites, and Doshi and Hauser (2024) found AI-assisted stories were rated more creative but more alike.</p>
+      <p>Sameness isn't all bad, though. Jakob's Law says users spend most of their time on other sites, so they expect yours to work the same way (Yablonski, 2020), and Goree et al. (2021) note that shared libraries can make sites more accessible. So the real debate isn't consistency versus creativity. It's knowing where each one belongs: familiar patterns for navigation and forms, and my own decisions everywhere else.</p>
+    </div>
+    <div class="notes">
+      <p class="hand">UI alone isn't a differentiator any more</p>
+      <p class="hand">my coffee shop test ↓</p>
+    </div>
+  </div>
+
+  <figure>
+    <p class="mono label" style="color:var(--muted)">My experiment · same prompt, three tools</p>
+    <div class="trio">
+      <div class="polaroid"><div class="shot"><img src="img/fig2-chatgpt.jpg" alt="ChatGPT's coffee shop homepage: Local Coffee Co., dark brown hero with a serif headline, latte art photo and opening hours." loading="lazy"></div><div class="name">ChatGPT</div></div>
+      <div class="polaroid"><div class="shot"><img src="img/fig2-gemini.jpg" alt="Gemini's coffee shop homepage: The Sage &amp; Bean, cream and sage green with a serif headline, latte art photo and dollar prices." loading="lazy"></div><div class="name">Gemini</div></div>
+      <div class="polaroid"><div class="shot"><img src="img/fig2-figma-make.jpg" alt="Figma Make's coffee shop homepage: Hearth &amp; Harvest, cream and dark green with a large serif headline and a latte art photo." loading="lazy"></div><div class="name">Figma Make</div></div>
+    </div>
+    <figcaption>Figure 2: Coffee shop homepages from ChatGPT, Gemini and Figma Make, given the same prompt ("Make a homepage for a local coffee shop. Make it a visual"), December 2026. ChatGPT and Gemini produced images, Figma Make produced a working page. Author's own.</figcaption>
+  </figure>
+
+  <div class="card tape tape-r results">
+    <p class="mono label" style="color:var(--muted)">Results table · same prompt, three tools</p>
+    <h3>They all made the same coffee shop</h3>
+    <p class="prompt">Prompt: "Make a homepage for a local coffee shop. Make it a visual." No style, name or location given.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Measure</th><th>ChatGPT</th><th>Gemini</th><th>Figma Make</th></tr></thead>
+      <tbody>
+        <tr><td>Warm cream, brown and green palette</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Serif headline</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Latte art photo on the page</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Main button goes to the menu</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Cosy two-part name</td><td class="hw">Local Coffee Co.</td><td class="hw">The Sage &amp; Bean</td><td class="hw">Hearth &amp; Harvest</td></tr>
+        <tr><td>"Neighbourhood" and "community" copy</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Opening hours on the homepage</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>American by default (no location given)</td><td class="hw">"Yourtown, USA"</td><td class="hw">$ prices</td><td class="hw">$ prices</td></tr>
+        <tr class="muted"><td>Output type</td><td>Image</td><td>Image</td><td>Working page</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="score"><span class="hand">8 / 8 shared by all three</span><span class="mono" style="color:var(--muted)">Measured by me from Figure 2, December 2026. Output type is not counted.</span></div>
+  </div>
+
+  <div class="specimen" aria-label="Specimen B">
+    <div><p class="mono tag">Specimen B</p><p class="hand">the "features" grid every AI site seems to have →</p></div>
+    <div class="spec-b" aria-hidden="true">
+      <h4>Everything you need ⚡</h4>
+      <div class="grid">
+        <div>⚡<b>Fast</b><small>Ship in minutes</small></div>
+        <div>🧠<b>Smart</b><small>AI does the work</small></div>
+        <div>✨<b>Seamless</b><small>Just works</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <p class="mono label">Conclusion · trend one</p>
+    <p>My key takeaway is that the web becoming more alike is real, it's been measured, and AI is pushing it further. That doesn't mean making everything unusual for the sake of it, because familiar patterns exist to help people. What I want is to be familiar where it helps users and distinctive where it matters: the brand, the content and the personality of a product. Shin et al. (2026) suggest adding friction before accepting AI's defaults, so for me that means deciding my own direction before I prompt. Colour, my original idea, fits here as one tool I can use on purpose to stop my work blending in.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TREND 2 -->
+<section id="trend-two">
+  <p class="mono label">Result 02 · Trend two</p>
+  <h2 style="margin-bottom:36px">AI as a design partner</h2>
+
+  <div class="row">
+    <div>
+      <p>AI has gone from a novelty to an everyday design tool. Leyman (2026) found that 74% of the 100 designers Lyssna surveyed now use AI tools every day, and most expect AI agents and AI as a design collaborator to shape the next year. At the same time the hype is wearing off, and Moran et al. (2026) describe 2025 as the year of post-hype AI. For me, AI has been genuinely useful. It helped me turn my designs into real apps this year, but it took a lot of trial and error, and I still had to make the decisions.</p>
+    </div>
+    <div class="notes">
+      <p class="hand">74% use AI every day</p>
+      <p class="hand">useful… but LOTS of trial and error</p>
+    </div>
+  </div>
+
+  <figure>
+    <!-- TODO Jill: swap this block for the Pub Buddy walkthrough video, e.g.
+         <video src="img/pub-buddy-walkthrough.mp4" controls playsinline poster="img/pub-buddy-poster.jpg"></video> -->
+    <div class="polaroid tape"><div class="video"><div><div class="dot"></div><span class="mono">Pub Buddy walkthrough · Figma design vs the real app (2:45)</span></div></div></div>
+    <figcaption>Video: my Pub Buddy walkthrough, with each Figma screen next to the same moment in the TestFlight build. Author's own.</figcaption>
+  </figure>
+
+  <h3>Implications for me as a designer</h3>
+  <div class="row">
+    <div>
+      <p>The biggest positive for me is development. Rosala and Banawa (2026) found UX practitioners use AI most for writing code, and feel it makes their work much faster. That matches my experience. With AI, I built Pub Buddy from my own Figma screens into a real iPhone app with push notifications on TestFlight, and uploaded my first WatchPoint build too, which I couldn't have coded on my own (Figure 3).</p>
+      <p>Building it for real also changed the design. The app gained screens like picking your local, so it doesn't need your location, and lost the reserved table until pubs are actually signed up.</p>
+      <p>But it was a lot of trial and error. In the same survey, output quality was the top barrier, and practitioners spent a lot of time checking and correcting AI work (Rosala and Banawa, 2026). My portfolio was the same: vague feedback got vague results until I gave specific direction. Wadinambiarachchi et al. (2024) also found AI images made designers more fixated, which is why I design in Figma first and use AI to build. The decisions still came from research: my survey of 22 people, a bar manager and a padel player.</p>
+    </div>
+    <div class="notes">
+      <p class="hand">I couldn't have coded this alone!</p>
+      <p class="hand">design first in Figma, THEN build</p>
+    </div>
+  </div>
+
+  <figure>
+    <!-- TODO Jill: replace with <img src="img/fig3-pub-buddy.jpg" alt="..."> -->
+    <div class="polaroid tape-r" style="transform:rotate(.5deg)"><div class="placeholder"><span class="mono">Figure 3 · Pub Buddy Figma vs TestFlight</span></div></div>
+    <figcaption>Figure 3: Three Pub Buddy screens designed in Figma (left of each pair) and built as a real iPhone app with AI help, running on TestFlight (right), December 2026. Author's own.</figcaption>
+  </figure>
+
+  <div class="specimen" aria-label="Specimen C">
+    <div><p class="mono tag">Specimen C</p><p class="hand">every AI chat sounds exactly like this →</p></div>
+    <div class="spec-c" aria-hidden="true">
+      <div class="who">AI assistant</div>
+      <div class="bubble">Great question! ✨ Here's a clean, modern design for your coffee shop. I've used warm neutrals, a classic serif and rounded cards for a cosy, premium feel. Want me to make it pop even more?</div>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <p class="mono label">Conclusion · trend two</p>
+    <p>My key takeaway is that AI is a brilliant partner for building, especially code, but it works best when I've already decided what I'm making. It let me turn two designs into real apps this year, something I couldn't have done alone, but getting there meant a lot of testing, fixing and re-prompting. NN/g argue taste and critical thinking are what AI can't automate (Moran et al., 2026), while Nielsen (2026) thinks AI will get good at taste and that opinion is harder to replace. Either way, the direction has to come from me.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="card">
+    <p class="mono label" style="color:var(--muted)">References · Harvard</p>
+    <div class="refs">
+      <p>Anthropic (2025) <i>Improving frontend design through Skills</i>. Claude blog, 12 November. Available at: <a href="https://claude.com/blog/improving-frontend-design-through-skills">https://claude.com/blog/improving-frontend-design-through-skills</a> (Accessed: 15 December 2026).</p>
+      <p>Doshi, A.R. and Hauser, O.P. (2024) 'Generative AI enhances individual creativity but reduces the collective diversity of novel content', <i>Science Advances</i>, 10(28), eadn5290. doi: 10.1126/sciadv.adn5290.</p>
+      <p>Goree, S. (2020) <i>Yes, websites really are starting to look more similar</i>. The Conversation. Available at: <a href="https://theconversation.com/yes-websites-really-are-starting-to-look-more-similar-136484">https://theconversation.com/yes-websites-really-are-starting-to-look-more-similar-136484</a> (Accessed: 15 December 2026).</p>
+      <p>Goree, S., Doosti, B., Crandall, D.J. and Su, N.M. (2021) 'Investigating the homogenization of web design: a mixed-methods approach', <i>Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems</i>. New York: ACM.</p>
+      <p>Leyman, D. (2026) <i>UI/UX design trends 2027: what 100 designers told us</i>. Lyssna, 30 November. Available at: <a href="https://www.lyssna.com/blog/ux-design-trends/">https://www.lyssna.com/blog/ux-design-trends/</a> (Accessed: 15 December 2026).</p>
+      <p>Moran, K., Budiu, R., Gibbons, S. and NN/g (2026) <i>State of UX 2026: design deeper to differentiate</i>. Nielsen Norman Group. Available at: <a href="https://www.nngroup.com/articles/state-of-ux-2026/">https://www.nngroup.com/articles/state-of-ux-2026/</a> (Accessed: 13 November 2026).</p>
+      <p>Nielsen, J. (2026) <i>Design changing from artifact-production to intent-shaping</i>. UX Tigers, 21 May. Available at: <a href="https://www.uxtigers.com/post/artifact-to-intent">https://www.uxtigers.com/post/artifact-to-intent</a> (Accessed: 15 December 2026).</p>
+      <p>Porter, V. (2026) <i>Everything looks the same. Now what?</i> Creative Bloq, 6 June. Available at: <a href="https://www.creativebloq.com/ai/everything-looks-the-same-now-what">https://www.creativebloq.com/ai/everything-looks-the-same-now-what</a> (Accessed: 13 November 2026).</p>
+      <p>Rosala, M. and Banawa, R. (2026) <i>AI in UX: work is faster, but practitioners have mixed feelings</i>. Nielsen Norman Group, 23 October. Available at: <a href="https://www.nngroup.com/articles/ai-in-ux-survey-26/">https://www.nngroup.com/articles/ai-in-ux-survey-26/</a> (Accessed: 15 December 2026).</p>
+      <p>Shin, D., Gao, A., Pang, R.Y., Lee, J., Reinecke, K. and Tseng, E. (2026) <i>Interrogating design homogenization in web vibe coding</i>. arXiv preprint arXiv:2603.13036. doi: 10.48550/arXiv.2603.13036.</p>
+      <p>Wadinambiarachchi, S., Kelly, R.M., Pareek, S., Zhou, Q. and Velloso, E. (2024) 'The effects of generative AI on design fixation and divergent thinking', <i>Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '24)</i>. New York: ACM. doi: 10.1145/3613904.3642919.</p>
+      <p>Yablonski, J. (2020) <i>Laws of UX: using psychology to design better products and services</i>. Sebastopol, CA: O'Reilly Media.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="hand">Thanks for reading! — Jill</span>
+  <a class="mono" href="/" style="color:var(--muted)">← back to jillmacc.com</a>
+</footer>
+
+</div>
+</body>
+</html>
