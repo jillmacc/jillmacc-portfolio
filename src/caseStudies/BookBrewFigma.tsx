@@ -906,7 +906,7 @@ export default function BookBrewPage() {
       <div className="next-case-slot absolute left-0 right-0 top-[7664px] h-[320px] flex">
         <a
           className="next-case"
-          href="#/loop"
+          href="#/sorted"
           style={
             {
               "--nc-bg": "#1d4739",

@@ -5,7 +5,7 @@ import MusicFigma from "./caseStudies/MusicFigma"
 import WatchPointFigma from "./caseStudies/WatchPointFigma"
 import LoopFigma from "./caseStudies/LoopFigma"
 
-type Route = "home" | "watchpoint" | "bookbrew" | "music" | "loop"
+type Route = "home" | "watchpoint" | "bookbrew" | "music" | "sorted"
 
 const A = {
   portfolio: "/assets/portfolio",
@@ -20,7 +20,7 @@ const projects = [
     subtitle: "Recycling Rewards App",
     tags: ["UX / UI", "App design"],
     image: "/sorted-cover.jpg",
-    route: "loop" as Route,
+    route: "sorted" as Route,
   },
   {
     title: "WatchPoint",
@@ -69,8 +69,13 @@ const projects = [
 
 function useRoute() {
   const getRoute = (): Route => {
-    const value = window.location.hash.replace("#/", "")
-    return ["watchpoint", "bookbrew", "music", "loop"].includes(value)
+    let value = window.location.hash.replace("#/", "")
+    // Old links used #/loop before the app was renamed to Sorted
+    if (value === "loop") {
+      value = "sorted"
+      window.history.replaceState(null, "", "#/sorted")
+    }
+    return ["watchpoint", "bookbrew", "music", "sorted"].includes(value)
       ? value as Route
       : "home"
   }
@@ -987,7 +992,7 @@ export default function App() {
         <BookBrewFigma />
       </FigmaPrototype>
     )
-  if (route === "loop")
+  if (route === "sorted")
     return (
       <FigmaPrototype go={go}>
         <LoopFigma />
@@ -1013,7 +1018,7 @@ function BackToTop() {
   const page = window.location.hash.replace("#/", "")
   const colours: Record<string, [string, string]> = {
     watchpoint: ["#e6ff55", "#192c4f"],
-    loop: ["#d8f86f", "#1d4739"],
+    sorted: ["#d8f86f", "#1d4739"],
     bookbrew: ["#7e000c", "#ffffff"],
     music: ["#ffad72", "#3b4e38"],
   }
@@ -1433,7 +1438,7 @@ function CvRequestModal() {
 // Case study extras: shares the screen width with the CSS, reading progress bar,
 // section jump links, working footer links and tap-to-flick notebook on touch screens
 const CASE_SECTIONS: Record<string, [string, string][]> = {
-  loop: [
+  sorted: [
     ["Overview", "[data-name='Project at a glance']"],
     ["Problem", "[data-name='Loop problem']"],
     ["Process", "[data-name='Process']"],
@@ -1471,7 +1476,7 @@ const CASE_SECTIONS: Record<string, [string, string][]> = {
 }
 const CASE_COLOURS: Record<string, [string, string]> = {
   watchpoint: ["#192c4f", "#e6ff55"],
-  loop: ["#1d4739", "#d8f86f"],
+  sorted: ["#1d4739", "#d8f86f"],
   bookbrew: ["#7e000c", "#f4d892"],
   music: ["#3b4e38", "#ffad72"],
 }
