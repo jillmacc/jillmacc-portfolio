@@ -25,6 +25,12 @@ img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 .mono{font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
 .label{color:var(--red);margin:0 0 12px}
+.topbar.mono{text-transform:none;letter-spacing:.02em;font-size:13px}
+h4{font:800 19px/1.3 "Schibsted Grotesk",sans-serif;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
+.sticky h4{color:#3b3726}
+h2 .num{color:var(--red)}
+h3 .soft{color:var(--muted);font-weight:600}
+.footnote{color:var(--muted);font-size:13.5px;font-style:italic}
 .hand{font-family:Caveat,cursive;color:var(--red);font-weight:500;font-size:24px;line-height:1.15}
 h1,h2,h3{font-family:"Schibsted Grotesk",sans-serif;color:var(--ink);margin:0;letter-spacing:-.02em}
 h1{font-weight:900;font-size:clamp(44px,7.4vw,92px);line-height:.98}
@@ -54,7 +60,7 @@ section{padding:72px 0}
 .tape::before{content:"";position:absolute;top:-14px;left:28px;width:96px;height:28px;background:var(--tape);transform:rotate(-4deg)}
 .tape-r::after{content:"";position:absolute;top:-14px;right:28px;width:96px;height:28px;background:var(--tape);transform:rotate(5deg)}
 .hypothesis{max-width:620px;margin:56px 0 0 40px;transform:rotate(-.6deg)}
-.hypothesis h3{font-size:28px}
+.hypothesis h3{font-size:28px;padding-right:120px}
 .stamp{position:absolute;top:22px;right:22px;border:3px solid var(--red);color:var(--red);padding:4px 12px;font:800 16px "Schibsted Grotesk";letter-spacing:.12em;text-transform:uppercase;transform:rotate(8deg);border-radius:4px;opacity:.9}
 
 figure{margin:40px 0}
@@ -78,11 +84,11 @@ figcaption{font:400 12.5px/1.55 "IBM Plex Mono",monospace;color:var(--muted);mar
 .specimen .tag{color:var(--muted)}
 .spec-a{max-width:440px;border-radius:20px;padding:30px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#c084fc 60%,#e9a8ff);box-shadow:0 24px 50px -20px rgba(139,92,246,.6);font-family:Inter,system-ui,sans-serif}
 .spec-a .pill{display:inline-block;background:rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:12px;margin-bottom:14px}
-.spec-a h4{margin:0 0 10px;font-size:26px;line-height:1.15;font-weight:700}
+.spec-a h4{color:#fff;font-family:inherit;letter-spacing:0;margin:0 0 10px;font-size:26px;line-height:1.15;font-weight:700}
 .spec-a p{font-size:14px;opacity:.9;margin-bottom:18px;line-height:1.5}
 .spec-a button{border:0;background:#fff;color:#7c3aed;border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px}
 .spec-b{max-width:460px;border-radius:18px;padding:26px;background:linear-gradient(160deg,#0f1b33,#123a4a);color:#e8f6f6;font-family:system-ui,sans-serif}
-.spec-b h4{margin:0 0 16px;font-size:20px}
+.spec-b h4{color:#e8f6f6;font-family:inherit;letter-spacing:0;margin:0 0 16px;font-size:20px}
 .spec-b .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .spec-b .grid div{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);border-radius:12px;padding:12px;font-size:13px}
 .spec-b b{display:block;margin:6px 0 2px}
@@ -94,7 +100,7 @@ figcaption{font:400 12.5px/1.55 "IBM Plex Mono",monospace;color:var(--muted);mar
 /* results table */
 .results{margin:72px 0}
 .results table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:20px}
-.results th{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)}
+.results th{font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink)}
 .results th:not(:first-child),.results td:not(:first-child){text-align:center}
 .results td{padding:11px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
 .results .tick{color:var(--red);font-weight:700;font-size:18px}
@@ -134,6 +140,7 @@ footer .hand{font-size:38px;font-weight:700}
   .refs{columns:1}
   .topbar{flex-direction:column;gap:4px}
   .stamp{position:static;display:inline-block;margin-bottom:14px}
+  .hypothesis h3{padding-right:0}
 }
 @media print{
   body{background:#fff}
@@ -147,7 +154,7 @@ footer .hand{font-size:38px;font-weight:700}
 <div class="wrap">
 
 <header class="topbar mono">
-  <span>Lab notebook · IxD 302 · Coursework 1b</span>
+  <span>UX trend report · Lab notebook · IxD 302 · Coursework 1b</span>
   <span><a href="/">Jill MacCorkell</a> · December 2026</span>
 </header>
 
@@ -155,7 +162,6 @@ footer .hand{font-size:38px;font-weight:700}
 <section class="hero">
   <div class="row">
     <div>
-      <p class="mono label">Experiment 01 · UX trend report</p>
       <h1>Is AI making everything look the same?</h1>
       <p class="lede">Two UX trends, tested on my own work: websites are becoming more alike, and AI is becoming a design partner.</p>
     </div>
@@ -163,14 +169,13 @@ footer .hand{font-size:38px;font-weight:700}
   </div>
 
   <div class="method">
-    <p class="mono label" style="margin-bottom:8px">Method · how this site was made</p>
+    <h4>How I made this site</h4>
     <p style="margin:0">The trends, the research, the writing and the lab notebook idea are mine. Because trend two is about AI as a design partner, I used AI to help design and build this page and kept a record of it. It gave me three concepts from my brief, and I chose the direction, cut what didn't work, changed the colours and fonts, and checked every result in the table myself. <strong>I'm the designer here. AI was the tool.</strong></p>
   </div>
 
   <div class="card tape hypothesis">
     <span class="stamp">Rejected</span>
-    <p class="mono label" style="color:var(--muted)">Hypothesis · where I started</p>
-    <h3>Design has become too white and safe. Colour is coming back.</h3>
+    <h3><span class="soft">My first hypothesis:</span> design has become too white and safe. Colour is coming back.</h3>
     <p style="margin:0">My first idea was that design had become white, beige and safe, and colour was coming back. Most of the articles saying so were agency blogs with no data, often selling design services. But the feeling that everything looks the same had real evidence behind it, so I kept that part and changed the angle.</p>
   </div>
 </section>
@@ -179,8 +184,7 @@ footer .hand{font-size:38px;font-weight:700}
 
 <!-- TREND 1 -->
 <section id="trend-one">
-  <p class="mono label">Result 01 · Trend one</p>
-  <h2 style="margin-bottom:36px">Everything looks the same</h2>
+  <h2 style="margin-bottom:36px"><span class="num">1.</span> Everything looks the same</h2>
 
   <div class="row">
     <div>
@@ -198,7 +202,7 @@ footer .hand{font-size:38px;font-weight:700}
   </figure>
 
   <div class="specimen" aria-label="Specimen A">
-    <div><p class="mono tag">Specimen A</p><p class="hand">what AI gives you when you don't direct it →</p></div>
+    <div><p class="hand">specimen A: what AI gives you when you don't direct it →</p></div>
     <div class="spec-a" aria-hidden="true">
       <span class="pill">✨ AI-powered</span>
       <h4>Unlock the power of seamless design</h4>
@@ -221,7 +225,6 @@ footer .hand{font-size:38px;font-weight:700}
   </div>
 
   <figure>
-    <p class="mono label" style="color:var(--muted)">My experiment · same prompt, three tools</p>
     <div class="trio">
       <div class="polaroid"><div class="shot"><img src="img/fig2-chatgpt.jpg" alt="ChatGPT's coffee shop homepage: Local Coffee Co., dark brown hero with a serif headline, latte art photo and opening hours." loading="lazy"></div><div class="name">ChatGPT</div></div>
       <div class="polaroid"><div class="shot"><img src="img/fig2-gemini.jpg" alt="Gemini's coffee shop homepage: The Sage &amp; Bean, cream and sage green with a serif headline, latte art photo and dollar prices." loading="lazy"></div><div class="name">Gemini</div></div>
@@ -231,7 +234,6 @@ footer .hand{font-size:38px;font-weight:700}
   </figure>
 
   <div class="card tape tape-r results">
-    <p class="mono label" style="color:var(--muted)">Results table · same prompt, three tools</p>
     <h3>They all made the same coffee shop</h3>
     <p class="prompt">Prompt: "Make a homepage for a local coffee shop. Make it a visual." No style, name or location given.</p>
     <div class="table-scroll">
@@ -250,11 +252,11 @@ footer .hand{font-size:38px;font-weight:700}
       </tbody>
     </table>
     </div>
-    <div class="score"><span class="hand">8 / 8 shared by all three</span><span class="mono" style="color:var(--muted)">Measured by me from Figure 2, December 2026. Output type is not counted.</span></div>
+    <div class="score"><span class="hand">8 / 8 shared by all three</span><span class="footnote">Measured by me from Figure 2, December 2026. Output type is not counted.</span></div>
   </div>
 
   <div class="specimen" aria-label="Specimen B">
-    <div><p class="mono tag">Specimen B</p><p class="hand">the "features" grid every AI site seems to have →</p></div>
+    <div><p class="hand">specimen B: the "features" grid every AI site seems to have →</p></div>
     <div class="spec-b" aria-hidden="true">
       <h4>Everything you need ⚡</h4>
       <div class="grid">
@@ -266,7 +268,7 @@ footer .hand{font-size:38px;font-weight:700}
   </div>
 
   <div class="sticky">
-    <p class="mono label">Conclusion · trend one</p>
+    <h4>Conclusion</h4>
     <p>My key takeaway is that the web becoming more alike is real, it's been measured, and AI is pushing it further. That doesn't mean making everything unusual for the sake of it, because familiar patterns exist to help people. What I want is to be familiar where it helps users and distinctive where it matters: the brand, the content and the personality of a product. Shin et al. (2026) suggest adding friction before accepting AI's defaults, so for me that means deciding my own direction before I prompt. Colour, my original idea, fits here as one tool I can use on purpose to stop my work blending in.</p>
   </div>
 </section>
@@ -275,8 +277,7 @@ footer .hand{font-size:38px;font-weight:700}
 
 <!-- TREND 2 -->
 <section id="trend-two">
-  <p class="mono label">Result 02 · Trend two</p>
-  <h2 style="margin-bottom:36px">AI as a design partner</h2>
+  <h2 style="margin-bottom:36px"><span class="num">2.</span> AI as a design partner</h2>
 
   <div class="row">
     <div>
@@ -312,7 +313,7 @@ footer .hand{font-size:38px;font-weight:700}
   </figure>
 
   <div class="specimen" aria-label="Specimen C">
-    <div><p class="mono tag">Specimen C</p><p class="hand">every AI chat sounds exactly like this →</p></div>
+    <div><p class="hand">specimen C: every AI chat sounds exactly like this →</p></div>
     <div class="spec-c" aria-hidden="true">
       <div class="who">AI assistant</div>
       <div class="bubble">Great question! ✨ Here's a clean, modern design for your coffee shop. I've used warm neutrals, a classic serif and rounded cards for a cosy, premium feel. Want me to make it pop even more?</div>
@@ -320,7 +321,7 @@ footer .hand{font-size:38px;font-weight:700}
   </div>
 
   <div class="sticky">
-    <p class="mono label">Conclusion · trend two</p>
+    <h4>Conclusion</h4>
     <p>My key takeaway is that AI is a brilliant partner for building, especially code, but it works best when I've already decided what I'm making. It let me turn two designs into real apps this year, something I couldn't have done alone, but getting there meant a lot of testing, fixing and re-prompting. NN/g argue taste and critical thinking are what AI can't automate (Moran et al., 2026), while Nielsen (2026) thinks AI will get good at taste and that opinion is harder to replace. Either way, the direction has to come from me.</p>
   </div>
 </section>
@@ -330,7 +331,7 @@ footer .hand{font-size:38px;font-weight:700}
 <!-- REFERENCES -->
 <section id="references">
   <div class="card">
-    <p class="mono label" style="color:var(--muted)">References · Harvard</p>
+    <h3>References</h3>
     <div class="refs">
       <p>Anthropic (2025) <i>Improving frontend design through Skills</i>. Claude blog, 12 November. Available at: <a href="https://claude.com/blog/improving-frontend-design-through-skills">https://claude.com/blog/improving-frontend-design-through-skills</a> (Accessed: 15 December 2026).</p>
       <p>Doshi, A.R. and Hauser, O.P. (2024) 'Generative AI enhances individual creativity but reduces the collective diversity of novel content', <i>Science Advances</i>, 10(28), eadn5290. doi: 10.1126/sciadv.adn5290.</p>
@@ -350,7 +351,7 @@ footer .hand{font-size:38px;font-weight:700}
 
 <footer>
   <span class="hand">Thanks for reading! — Jill</span>
-  <a class="mono" href="/" style="color:var(--muted)">← back to jillmacc.com</a>
+  <a class="mono" href="/" style="color:var(--muted);text-transform:none;letter-spacing:0">← back to jillmacc.com</a>
 </footer>
 
 </div>
