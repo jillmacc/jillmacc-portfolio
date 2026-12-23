@@ -7,8 +7,8 @@
 <style>
 :root{color-scheme:light;--red:#DE3A26;--grey:#F3F3F1;--pink:#F9C0D6;--yellow:#FFE17D;--blue:#BFE0F7;--mint:#C4EBCF;--peach:#FFCFAE;--coral:#FFB9AE}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{background:var(--bg,#FFE17D);color:#000;font:500 19px/1.38 Archivo,system-ui,sans-serif;transition:background .35s;overflow-x:clip}
+html,body{margin:0;height:100%;overflow-x:hidden}
+body{background:var(--bg,#FFE17D);color:#000;font:500 19px/1.38 Archivo,system-ui,sans-serif;transition:background .35s}
 button,input,textarea{font:inherit;color:inherit;border:0;margin:0}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #000;outline-offset:3px}
@@ -51,16 +51,19 @@ h1{font-size:38px}p{margin:0}.gap{flex:1 1 20px;min-height:20px}
 #poke{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:30px;background:var(--red);color:#fff;z-index:8;animation:f .35s steps(2) 5}#poke.up{display:grid;gap:16px}@keyframes f{50%{background:#000}}
 #page{width:100%;border-radius:10px;display:block}
 .big{font-size:min(72px,17.6vw);line-height:1;color:var(--red);white-space:nowrap;margin-left:-3px}.big span{display:inline-block;animation:drop .6s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(var(--i)*55ms)}@keyframes drop{from{transform:translateY(-130px) rotate(-22deg)}}
-.by{font-size:min(29px,7.4vw);margin-top:4px;white-space:nowrap}.by button{position:relative;background:none;padding:0 2px;font:inherit}.by button i{position:absolute;inset:3px -3px 1px -3px;background:#000;border-radius:5px;transform:translateX(105vw) rotate(16deg);transition:transform .55s cubic-bezier(.6,0,.8,.4);animation:tell 1.9s cubic-bezier(.7,0,.8,.4)}.by button.hid i{transform:none;animation:none;transition-timing-function:cubic-bezier(.2,.9,.3,1)}@keyframes tell{0%,58%{transform:none}64%{transform:translateX(-7px) rotate(-3deg)}100%{transform:translateX(105vw) rotate(16deg)}}
-.stage{display:block;width:100%;height:258px;background:#fff;border-radius:24px;padding:20px;text-align:left;position:relative;overflow:hidden}.scene{position:absolute;inset:20px}.scene p{margin:0}.scene .h{font-size:27px;margin-top:12px}.in0 .h,.in2>.h{animation:up .4s cubic-bezier(.2,1.3,.4,1) both}@keyframes up{from{transform:translateY(26px);opacity:0}}
-.type{position:absolute;left:0;right:0;bottom:0;background:#000;color:#fff;border-radius:10px;min-height:54px;padding:14px 16px;font-weight:700;font-size:19px;line-height:26px;white-space:nowrap;animation:grow .4s .12s cubic-bezier(.2,1.2,.4,1) both;transform-origin:left}@keyframes grow{from{transform:scaleX(.08)}}.type u{display:inline-block;width:3px;height:22px;background:var(--yellow);margin-left:4px;vertical-align:-4px;animation:bl .8s steps(2) infinite}@keyframes bl{50%{opacity:0}}
-.scene .o{background:var(--grey);border-radius:16px;padding:0 18px;height:64px;display:flex;align-items:center;margin-bottom:13px;font-weight:700;font-size:18px;line-height:1.2;animation:deal .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*90ms);transition:background .15s,color .15s,scale .25s cubic-bezier(.2,1.8,.4,1)}.o.eye{scale:1.03}.o.on{background:#000;color:#fff;scale:1.045;rotate:-1.2deg}@keyframes deal{from{transform:translateX(115%) rotate(7deg)}}
+.by{font-size:min(29px,7.4vw);margin-top:4px;white-space:nowrap}.by button{position:relative;background:none;padding:0 2px;font:inherit}.by button i{position:absolute;inset:3px -3px 1px -3px;background:#000;border-radius:5px;visibility:hidden;opacity:0;transform:translateX(200px) rotate(16deg);transition:transform .4s cubic-bezier(.6,0,.8,.4),opacity .15s .25s,visibility 0s .4s;animation:tell 1.9s cubic-bezier(.7,0,.8,.4)}.by button.hid i{transform:none;visibility:visible;opacity:1;animation:none;transition:transform .35s cubic-bezier(.2,.9,.3,1)}@keyframes tell{0%,58%{transform:none;opacity:1;visibility:visible}64%{transform:translateX(-7px) rotate(-3deg)}88%{opacity:1}100%{transform:translateX(200px) rotate(16deg);opacity:0;visibility:visible}}
+.track{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -28px;padding:0 28px;scroll-padding:0 28px;flex:none;outline-offset:-3px}.track::-webkit-scrollbar{display:none}
+.stage{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;height:258px;background:#fff;border-radius:24px;padding:20px;text-align:left;position:relative;overflow:hidden}.scene{position:absolute;inset:20px}.scene p{margin:0}.scene .h{font-size:27px;margin-top:12px}
+.type{position:absolute;left:0;right:0;bottom:0;background:#000;color:#fff;border-radius:10px;min-height:54px;padding:14px 16px;font-weight:700;font-size:19px;line-height:26px;white-space:nowrap}.type u{display:inline-block;width:3px;height:22px;background:var(--yellow);margin-left:4px;vertical-align:-4px;animation:bl .8s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.scene .o{background:var(--grey);border-radius:16px;padding:0 18px;height:64px;display:flex;align-items:center;margin-bottom:13px;font-weight:700;font-size:18px;line-height:1.2;transition:background .15s,color .15s,scale .25s cubic-bezier(.2,1.8,.4,1)}.o.eye{scale:1.03}.o.on{background:#000;color:#fff;scale:1.045;rotate:-1.2deg}
 .off2{position:relative;display:inline-block;margin-top:8px}.off2 .s{font-size:50px;padding-right:8px}.off2 i{position:absolute;inset:-4px -8px -2px -4px;background:#000;border-radius:8px;transition:transform .5s cubic-bezier(.6,-.2,.8,.5)}.off2.go i{transform:translateX(420px) rotate(20deg)}
 .in2>.h{margin-top:88px}.win{isolation:isolate;position:absolute;right:4px;top:2px;width:116px;height:116px}.win>b{position:absolute;left:52px;top:52px;width:12px;height:12px;border-radius:50%;z-index:-1;animation:burst .8s cubic-bezier(.1,.8,.3,1) both}@keyframes burst{from{transform:rotate(var(--a)) translateX(20px)}70%{opacity:1}to{transform:rotate(var(--a)) translateX(var(--d)) scale(.3);opacity:0}}
-.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:17px;min-height:26px}.cap span{display:flex;gap:6px}.cap i{width:9px;height:9px;border-radius:9px;background:#0003;transition:width .3s,background .3s}.cap i.on{width:24px;background:#000}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:17px;min-height:26px}.cap span{display:flex;margin-right:-8px}.cap button{background:none;padding:18px 4px;margin:-10px 0;display:block}.cap i{display:block}.cap i{width:9px;height:9px;border-radius:9px;background:#0003;transition:width .3s,background .3s}.cap .on i{width:24px;background:#000}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:700px){h1{font-size:33px}.gap{min-height:14px}.stage{height:240px}.scene .o{height:58px;margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+@media(max-width:600px){#app{overflow-x:hidden;overflow-x:clip}}
 </style></head><body><main id="app"></main><div id="toast" role="status"></div><div id="poke"></div>
 <script>
 "use strict";
@@ -367,22 +370,30 @@ const SHOWS=[
   {h:"Rory banned from Tesco for life after",f:"raccoon",c:"yellow",a:["riding a trolley into the sea","licking the self checkout","asking for the manager's hand"],w:1,by:"Maeve",bf:"dahlia",bc:"peach"},
   {h:"Scientists confirm Caleb is 40%",f:"grump",c:"blue",a:["gravy","damp","seagull"],w:2,by:"Tilly",bf:"bike",bc:"mint"},
   {h:"Erin fakes own death to get out of",f:"cat",c:"pink",a:["splitting the bill","a group project","leg day"],w:0,by:"Rory",bf:"raccoon",bc:"yellow"}];
-const stage=()=>`<ol class="vh">${STEPS.map(x=>`<li>${x}</li>`).join("")}</ol><button id="stage" class="stage" aria-label="Skip to the next step"><div class="scene"></div></button><div class="cap" aria-hidden="true"><b></b><span><i></i><i></i><i></i></span></div>`;
+const stage=()=>`<ol class="vh">${STEPS.map(x=>`<li>${x}</li>`).join("")}</ol><div id="stage" class="track" tabindex="0" role="group" aria-label="How it works. Swipe or use the arrow keys.">${STEPS.map((x,i)=>`<div class="stage"><div class="scene in${i}"></div></div>`).join("")}</div><div class="cap"><b aria-hidden="true"></b><span>${STEPS.map((x,i)=>`<button data-go="${i}" aria-label="Step ${i+1}"><i></i></button>`).join("")}</span></div>`;
 const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 async function show(el){
-  const sc=$(".scene",el),cap=$(".cap b"),dotsEl=[...document.querySelectorAll(".cap i")];
+  const cap=$(".cap b"),pips=[...document.querySelectorAll("[data-go]")],box=[...el.querySelectorAll(".scene")];
   if(still()){el.outerHTML=`<div class="card">${STEPS.map((x,i)=>`<p class="s" style="font-size:24px;padding:12px 0">${i+1}. ${x}</p>`).join("")}</div>`;$(".cap").remove();return}
-  let skip=false;el.onclick=()=>skip=true;
-  const wait=async ms=>{for(let t=0;t<ms&&!skip&&el.isConnected;t+=40){await new Promise(r=>setTimeout(r,40));if(document.hidden)t-=40}};
-  const mini=(k,c,bare)=>`<div class="face pop" style="--f:var(--${c});width:${bare?116:64}px" data-k="${k}" data-c="${c}"><canvas width="232" height="232"></canvas>${bare?"":`<i style="top:${k==="grump"?27:k==="raccoon"?53:42}%"></i>`}</div>`;
-  const put=(n,h,c)=>{if(!el.isConnected)return;bg(c);cap.textContent=(n+1)+". "+STEPS[n];dotsEl.forEach((d,i)=>d.className=i===n?"on":"");sc.innerHTML=h;sc.className="scene in"+n;sc.querySelectorAll("[data-k]").forEach(e=>dots($("canvas",e),FACES[e.dataset.k],INK[e.dataset.c]));skip=false};
-  await wait(700);
-  for(let r=0;el.isConnected;r=(r+1)%SHOWS.length){const s=SHOWS[r],best=s.a[s.w];
-    put(0,`${mini(s.f,s.c)}<p class="s h">${s.h}</p><p class="type"><span></span><u></u></p>`,s.c);await wait(700);
-    const t=$(".type span",sc);for(let i=1;i<=best.length&&!skip&&el.isConnected;i++){t.textContent=best.slice(0,i);await wait(52)}t.textContent=best;await wait(1100);if(!el.isConnected)return;
-    put(1,s.a.map((x,i)=>`<p class="o" style="--i:${i}">${x}</p>`).join(""),s.c);await wait(1250);const o=sc.children;for(const i of [0,1,2].filter(i=>i!==s.w)){o[i].classList.add("eye");await wait(330);o[i].classList.remove("eye")}o[s.w].classList.add("on");await wait(1200);if(!el.isConnected)return;
-    put(2,`<p class="s h">It was</p><div class="off2"><span class="s">${s.by}</span><i></i></div>`,s.bc);await wait(950);$(".off2",sc)?.classList.add("go");await wait(260);if(!el.isConnected)return;
-    sc.insertAdjacentHTML("beforeend",`<div class="win">${mini(s.bf,s.bc,1)}${Array.from({length:16},(_,i)=>`<b style="--a:${i*22.5}deg;--d:${70+(i*37)%46}px;background:${["#DE3A26","#000","#1F6699","#1E7A4B"][i%4]}"></b>`).join("")}</div>`);sc.querySelectorAll(".win [data-k]").forEach(e=>dots($("canvas",e),FACES[e.dataset.k],INK[e.dataset.c]));await wait(2300)}
+  let r=0,at=-1,run=0,auto=true,settle; // auto: it moves on by itself until somebody touches it, then it is theirs
+  const mini=(k,c,bare)=>`<div class="face ${bare?"pop":""}" style="--f:var(--${c});width:${bare?116:64}px" data-k="${k}" data-c="${c}"><canvas width="232" height="232"></canvas>${bare?"":`<i style="top:${k==="grump"?27:k==="raccoon"?53:42}%"></i>`}</div>`;
+  const ink=e=>e.querySelectorAll("[data-k]").forEach(x=>dots($("canvas",x),FACES[x.dataset.k],INK[x.dataset.c]));
+  const fill=n=>{const s=SHOWS[r];box[n].innerHTML=[`${mini(s.f,s.c)}<p class="s h">${s.h}</p><p class="type"><span></span><u></u></p>`,s.a.map(x=>`<p class="o">${x}</p>`).join(""),`<p class="s h">It was</p><div class="off2"><span class="s">${s.by}</span><i></i></div>`][n];ink(box[n])};
+  const step=()=>el.children[1].offsetLeft-el.children[0].offsetLeft,slide=n=>el.scrollTo({left:n*step(),behavior:"smooth"});
+  async function play(n){
+    const me=++run,s=SHOWS[r],best=s.a[s.w],sc=box[n],ok=()=>me===run&&el.isConnected,wait=async ms=>{for(let t=0;t<ms&&ok();t+=40){await new Promise(z=>setTimeout(z,40));if(document.hidden)t-=40}};
+    at=n;fill(n);bg(n===2?s.bc:s.c);cap.textContent=(n+1)+". "+STEPS[n];pips.forEach((d,i)=>d.classList.toggle("on",i===n));
+    if(n===0){await wait(650);const t=$(".type span",sc);for(let i=1;i<=best.length&&ok();i++){t.textContent=best.slice(0,i);await wait(52)}await wait(1300)}
+    if(n===1){const o=sc.children;await wait(700);for(const i of [0,1,2].filter(i=>i!==s.w)){if(!ok())return;o[i].classList.add("eye");await wait(330);o[i].classList.remove("eye")}if(!ok())return;o[s.w].classList.add("on");await wait(1500)}
+    if(n===2){await wait(850);if(!ok())return;$(".off2",sc).classList.add("go");await wait(260);if(!ok())return;sc.insertAdjacentHTML("beforeend",`<div class="win">${mini(s.bf,s.bc,1)}${Array.from({length:16},(_,i)=>`<b style="--a:${i*22.5}deg;--d:${70+(i*37)%46}px;background:${["#DE3A26","#000","#1F6699","#1E7A4B"][i%4]}"></b>`).join("")}</div>`);ink($(".win",sc));await wait(2600)}
+    if(!ok()||!auto)return;
+    if(n<2)slide(n+1);else{r=(r+1)%SHOWS.length;fill(0);fill(1);slide(0)}
+  }
+  const mine=()=>{auto=false};["touchstart","pointerdown","wheel"].forEach(e=>el.addEventListener(e,mine,{passive:true}));
+  el.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();mine();slide(Math.max(0,Math.min(2,at+d)))}};
+  pips.forEach((p,i)=>p.onclick=()=>{mine();i===at?play(i):slide(i)});
+  el.onscroll=()=>{clearTimeout(settle);settle=setTimeout(()=>{const n=Math.max(0,Math.min(2,Math.round(el.scrollLeft/step())));if(n!==at)play(n)},90)};
+  fill(0);fill(1);fill(2);play(0);
 }
 /* pretend friends, for practising */
 const PALS=[["Erin","cat",47],["Rory","raccoon",53],["Caleb","grump",27],["Tilly","bike",52],["Maeve","dahlia",47]];
