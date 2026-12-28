@@ -384,12 +384,12 @@ export default function WatchPointPage() {
                     data-node-id="12:67"
                   >
                     <a
-                      href="https://whip-saguaro-8cb.notion.site/WatchPoint-40f342d08ee580b4a088fc187d8e67d6?source=copy_link"
+                      href="https://whip-saguaro-8cb.notion.site/WatchPoint-406342d08ee580cda436c21d1adffe2a"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline cursor-pointer"
                     >
-                      Click me to see all my reseach...
+                      Click me to see all my research...
                     </a>
                   </p>
                 </div>
@@ -512,13 +512,13 @@ export default function WatchPointPage() {
                   className="font-['Plus_Jakarta_Sans:Bold'] font-bold relative shrink-0 text-[#192c4f] text-[12px] tracking-[0.8px] uppercase whitespace-nowrap"
                   data-node-id="12:87"
                 >
-                  Next step
+                  Where it is now
                 </p>
                 <p
                   className="font-['Plus_Jakarta_Sans:SemiBold'] font-semibold min-w-full relative shrink-0 text-[#2b2a3d] text-[16px] w-[min-content]"
                   data-node-id="12:88"
                 >
-                  Test it with five padel players, then add court cameras.
+                  A real app on Apple Watch and iPhone, tested by three padel players.
                 </p>
               </div>
             </div>
@@ -932,7 +932,7 @@ export default function WatchPointPage() {
             ))}
           </div>
           <p className="max-w-[900px] font-['Stack_Sans_Text:Regular'] text-[16px] leading-[1.55] text-[#192c4f] opacity-80">
-            The first build is uploaded to Apple for TestFlight. Writing the App Store listing and the{" "}
+            WatchPoint is now in beta on TestFlight, so friends can use it on their own watches. Writing the App Store listing and the{" "}
             <a
               href="/watchpoint/privacy/"
               target="_blank"
@@ -941,8 +941,9 @@ export default function WatchPointPage() {
             >
               privacy policy
             </a>{" "}
-            made me realise keeping everything on the watch and phone was a good
-            design decision, because it keeps the app simple and trustworthy.
+            made me realise that keeping health data on the watch and phone was a
+            good design decision, because it keeps the app simple and
+            trustworthy.
           </p>
         </section>
       </div>
@@ -977,8 +978,7 @@ export default function WatchPointPage() {
             time.
           </p>
           <p className="hidden" data-node-id="12:107">
-            This case study is still being written. These are honest early
-            observations from the design decisions visible in the concept.
+            What this project taught me.
           </p>
         </div>
         <div className="contents">
@@ -999,6 +999,10 @@ export default function WatchPointPage() {
               [
                 "A prototype can look finished and still hide problems.",
                 "My Figma prototype felt complete, but building the real app showed things no clickable prototype could, like the End button losing a match or the clock covering a button. Next time I would get something real onto a wrist much earlier.",
+              ],
+              [
+                "Put it on someone else's wrist.",
+                "Three padel players tried the real app. The first one showed me that matches weren't reaching the phone and that it wasn't obvious how to score, which I'd stopped noticing after playing it so much myself. The next two didn't hit any bugs, and one of them picked out playing with friends as a favourite.",
               ],
             ].map(([t, b], i) => (
               <div
@@ -1137,12 +1141,10 @@ export default function WatchPointPage() {
           </div>
         </div>
         <p className="[word-break:break-word] font-['Stack_Sans_Text:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#2b2a3d] text-[20px] text-center w-[1216px]">
-          Next I&apos;m testing WatchPoint with five padel players, at least two
-          from outside my own group, then fixing the biggest problems and
-          testing again. After that I&apos;d add the new Star Point rule and
-          haptic taps for each point. The camera idea is still the long-term
-          goal, and because the scoring rules are already built, cameras could
-          plug straight into them later.
+          WatchPoint started as a uni project, and I&apos;m carrying it on as a
+          side project because I&apos;d love to see it on the App Store. The
+          court cameras are still the main idea, and because the scoring rules
+          are already built, cameras could plug straight into them later.
         </p>
         <p className="hidden" data-node-id="12:127">
           The strongest part of the concept is its clarity. The score is always
@@ -1155,7 +1157,7 @@ export default function WatchPointPage() {
         <div className="flex flex-col items-center w-full mt-[8px]">
           <a
             className="nb"
-            href="https://whip-saguaro-8cb.notion.site/WatchPoint-40f342d08ee580b4a088fc187d8e67d6?source=copy_link"
+            href="https://whip-saguaro-8cb.notion.site/WatchPoint-406342d08ee580cda436c21d1adffe2a"
             target="_blank"
             rel="noreferrer"
             aria-label="Open my full research notebook on Notion"
@@ -1178,7 +1180,7 @@ export default function WatchPointPage() {
             </span>
             <span className="nb-page nb-4">
               <small>Peek inside the notebook</small>My full process, every
-              messy page<em>5 research pages on Notion →</em>
+              messy page<em>My WatchPoint process on Notion →</em>
             </span>
           </a>
           <span
@@ -1190,7 +1192,7 @@ export default function WatchPointPage() {
         </div>
         <div className="hidden">
           <a
-            href="https://whip-saguaro-8cb.notion.site/WatchPoint-40f342d08ee580b4a088fc187d8e67d6?source=copy_link"
+            href="https://whip-saguaro-8cb.notion.site/WatchPoint-406342d08ee580cda436c21d1adffe2a"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-[43px] w-[732px] rounded-[24px] border-[7px] border-solid border-[#e6ff55] bg-[#192c4f] px-[20px] py-[32px] transition-transform hover:-translate-y-[3px]"

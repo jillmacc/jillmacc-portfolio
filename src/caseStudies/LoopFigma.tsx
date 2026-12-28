@@ -84,6 +84,10 @@ const reflections = [
     "Rewards have to be cheap to run.",
     "Recyclebank showed that reward schemes close when councils can't afford them, so Sorted's rewards come from local partners like Belfast Bikes and Sojourn Coffee, who get new customers in return.",
   ],
+  [
+    "Let someone else press the buttons.",
+    "I tested Sorted with two students. Both worked out the basket and the bin on their own, but they found things I'd never have spotted, like the Scan button only working if you pressed just below it. I always press in the same places, so I needed someone who didn't.",
+  ],
 ]
 
 export default function LoopPage() {
@@ -540,13 +544,9 @@ export default function LoopPage() {
           </div>
         </div>
         <p className="[word-break:break-word] font-['Stack_Sans_Text:Regular'] font-normal leading-[1.5] text-[#2b2a3d] text-[20px] text-center w-[1216px]">
-          Next I would test the flow with students on a real walk to the bin,
-          and design what happens when the bin's count doesn't match the basket,
-          so nobody loses points for an honest mistake.
-        </p>
-        <p className="rounded-full border-2 border-dashed border-[#1d4739]/30 bg-[#e9f1e8] px-[24px] py-[12px] font-['Plus_Jakarta_Sans:Bold'] font-bold text-[16px] text-[#1d4739] text-center">
-          This case study is still being written. I'm still testing and
-          developing Sorted, so more is on the way.
+          If I took Sorted further, I'd use two ideas that came from my testers: a
+          short tutorial when you first open it, and showing your impact every
+          time you scan. I'd also test it on a real walk to the bin.
         </p>
         <div className="flex flex-col items-center w-full mt-[8px]">
           <a

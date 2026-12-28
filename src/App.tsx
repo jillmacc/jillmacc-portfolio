@@ -454,9 +454,9 @@ function Portfolio({ go }: { go: (route: Route) => void }) {
               <dd>Digital Design, Ulster University Belfast</dd>
             </div>
             <div>
-              <dt>looking for</dt>
+              <dt>up next</dt>
               <dd>
-                A design placement, open to UX, digital and visual design
+                A placement year in UX, starting May 2027
               </dd>
             </div>
             <div>
